@@ -85,34 +85,42 @@ So this one counts every adapter, keeps 2 years of history, and stays out of the
 
 ## Install
 
-### Windows
+Takes about a minute.
 
-1. Download `NetSpeedGauge-x64.exe` from [Releases](https://github.com/developedByAshu/net-speed-gauge/releases/latest). On a Windows on ARM PC, take `NetSpeedGauge-arm64.exe`.
-2. Put it in a folder you will keep, then run it.
-3. To open it at sign in, turn on **Start with Windows** in Settings.
+**Windows**
 
-Updates come from this page. NetSpeedGauge checks GitHub daily (choose how often in Settings, or **Never**), checks the new version's signature, and asks before installing it. To update by hand instead, choose **Exit**, then replace the old file with the new one. Your settings and usage stay as they are.
+1. Download [`NetSpeedGauge-x64.exe`](https://github.com/developedByAshu/net-speed-gauge/releases/latest) (`NetSpeedGauge-arm64.exe` on an ARM PC).
+2. Run it.
+3. SmartScreen warning? Choose **More info**, then **Run anyway**.
 
-Windows may show a SmartScreen warning because the program is not code signed yet. Choose **More info**, then **Run anyway**. `SHA256SUMS.txt` in each release lets you check the file.
+**Mac** (Apple silicon)
 
-To remove it, turn off **Start with Windows**, choose **Exit**, then delete the file and `%APPDATA%\NetSpeedGauge`.
+1. Download [`NetSpeedGauge-mac-arm64.zip`](https://github.com/developedByAshu/net-speed-gauge/releases/latest) and open it.
+2. Drag **NetSpeedGauge** to **Applications**, then open it.
+3. Blocked the first time? Open **System Settings**, **Privacy & Security**, then **Open Anyway**.
 
-### Mac (Apple silicon only)
+Updates install themselves: the app asks you first and checks our signature.
 
-1. Download `NetSpeedGauge-mac-arm64.zip` from [Releases](https://github.com/developedByAshu/net-speed-gauge/releases/latest) and unzip it.
-2. Move `NetSpeedGauge` to Applications, then open it.
-3. macOS blocks it the first time because the app is not signed by Apple. Open **System Settings**, **Privacy & Security**, choose **Open Anyway**, then open it again.
-4. To open it at login, turn on **Start at login** in Settings.
+<details>
+<summary><b>Start at login, update by hand, remove</b></summary>
+<br>
 
-Updates come from this page. NetSpeedGauge checks GitHub daily (choose how often in Settings, or **Never**), checks the new version's signature, and asks before installing it. To update by hand instead, choose **Quit**, then replace the old app with the new one. Your settings and usage stay as they are.
+- **Start at login:** turn on **Start with Windows** (Windows) or **Start at login** (Mac) in Settings.
+- **Update by hand:** choose **Exit** or **Quit**, then replace the old file with the new one. Your settings and usage stay.
+- **Remove:** turn off start at login, quit, then delete the app and its folder: `%APPDATA%\NetSpeedGauge` on Windows, `~/Library/Application Support/NetSpeedGauge` on Mac.
+- Keep the Windows file in a folder you will keep, since it runs from there.
 
-To remove it, turn off **Start at login**, choose **Quit**, then delete the app and `~/Library/Application Support/NetSpeedGauge`.
+</details>
 
-## Check your download
+<details>
+<summary><b>More: Check your download, works on, privacy, CPU and RAM</b></summary>
+<br>
 
-Every release lists each file's SHA-256 in `SHA256SUMS.txt`, and that list is signed with the project's offline key. The app checks this itself before installing any update. For the first download you can check it by hand. You need OpenSSL 3: `brew install openssl` on Mac, and Git for Windows already includes it.
+<details>
+<summary><b>Check your download (optional)</b></summary>
+<br>
 
-In Terminal (Mac) or Git Bash (Windows), in the folder with your download, set `TAG` to the release you downloaded:
+The app checks every update itself. This checks your first download by hand. You need OpenSSL 3 (`brew install openssl` on Mac, included in Git for Windows). Run it in the folder with your download, with `TAG` set to its release:
 
 ```sh
 TAG=v1.4.1
@@ -126,13 +134,21 @@ tr -d '\r' < SHA256SUMS.txt | shasum -a 256 -c --ignore-missing
 
 Both must pass: `Signature Verified Successfully`, then `OK` beside your file. If either fails, do not open the file and please [open an issue](https://github.com/developedByAshu/net-speed-gauge/issues).
 
-## Works on
+</details>
+
+<details>
+<summary><b>Works on</b></summary>
+<br>
 
 Tested on Windows 11 and on macOS 27 with Apple silicon. It should also work on Windows 10, Windows on ARM and macOS 12 or later, but I have not tested those. There is no version for Intel Macs. If something breaks, [open an issue](https://github.com/developedByAshu/net-speed-gauge/issues).
 
 On Windows it shows on the main taskbar only.
 
-## Privacy
+</details>
+
+<details>
+<summary><b>Privacy</b></summary>
+<br>
 
 - The only connection is the update check to GitHub: daily by default, set in Settings, or **Never**. It always asks before installing.
 - That check sends only the app's name as the User-Agent. GitHub sees your IP address, as any website does. Nothing else leaves your computer: no account, tracking, ads or server of mine.
@@ -140,7 +156,11 @@ On Windows it shows on the main taskbar only.
 - Usage and settings stay in `%APPDATA%\NetSpeedGauge` on Windows and `~/Library/Application Support/NetSpeedGauge` on Mac. They are not encrypted, they are just never sent anywhere.
 - The code is all here, so you can check it yourself or ask an AI to.
 
-## CPU and RAM
+</details>
+
+<details>
+<summary><b>CPU and RAM</b></summary>
+<br>
 
 <table>
   <tr><th></th><th>Windows</th><th>Mac</th></tr>
@@ -153,6 +173,10 @@ On Windows it shows on the main taskbar only.
 </table>
 
 <sub>10 minutes each, plugged in, updating every second with Slow down when idle on, and light traffic (under 10 MB on Windows, 25 MB on Mac). The two RAM tools measure differently, so the RAM figures are not a direct comparison. Window figures are readings, not averages. Heavy traffic has not been measured. Yours may differ.</sub>
+
+</details>
+
+</details>
 
 ## Common questions
 
@@ -186,7 +210,9 @@ On Windows it shows on the main taskbar only.
 <br>An adapter appears there after data has moved through it. Settings lists all of them.
 </details>
 
-## Build it yourself
+<details>
+<summary><b>Build it yourself</b></summary>
+<br>
 
 On Windows you need Rust and the Visual Studio C++ build tools.
 
@@ -202,6 +228,8 @@ On a Mac with Apple silicon you need Rust and the Xcode command line tools. This
 ```
 ./mac/bundle.sh
 ```
+
+</details>
 
 ## Licence
 
