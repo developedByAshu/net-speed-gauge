@@ -120,12 +120,16 @@ pub fn text_width(text: &str, font: &Font) -> i32 {
 pub fn text(x: i32, y: i32, text: &str, font: &Font, rgb: u32, align: Align) {
     let string = NSString::from_str(text);
     let attributes = attributes(font, rgb);
-    // SAFETY: both objects are valid for the call.
-    let size: NSSize = unsafe { msg_send![&*string, sizeWithAttributes: &*attributes] };
+    // Measuring lays the text out once more, so it is skipped when the left edge is already known.
+    let width = || {
+        // SAFETY: both objects are valid for the call.
+        let size: NSSize = unsafe { msg_send![&*string, sizeWithAttributes: &*attributes] };
+        size.width
+    };
     let left = match align {
         Align::Left => f64::from(x),
-        Align::Center => f64::from(x) - size.width / 2.0,
-        Align::Right => f64::from(x) - size.width,
+        Align::Center => f64::from(x) - width() / 2.0,
+        Align::Right => f64::from(x) - width(),
     };
     let point = NSPoint::new(left, f64::from(y) + font.nudge);
     // SAFETY: both objects are valid, and this only runs while a view is being painted.
