@@ -24,7 +24,7 @@
     <td align="center" width="170"><h3>Under 4 MB</h3>RAM on Windows</td>
     <td align="center" width="170"><h3>14 MB</h3>RAM on Mac</td>
     <td align="center" width="170"><h3>411 KB</h3>Windows program, no install</td>
-    <td align="center" width="170"><h3>1</h3>connection, to GitHub for updates</td>
+    <td align="center" width="170"><h3>1</h3>Connection, to GitHub for updates</td>
   </tr>
 </table>
 
