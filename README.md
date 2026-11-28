@@ -189,4 +189,4 @@ On a Mac with Apple silicon you need Rust and the Xcode command line tools. This
 
 [GPL-3.0](LICENSE)
 
-<!-- README reviewed 28 Nov 2026 -->
+<!-- README reviewed 29 Nov 2026 -->
