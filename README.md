@@ -108,6 +108,24 @@ Updates come from this page. NetSpeedGauge checks GitHub daily (choose how often
 
 To remove it, turn off **Start at login**, choose **Quit**, then delete the app and `~/Library/Application Support/NetSpeedGauge`.
 
+## Check your download
+
+Every release lists each file's SHA-256 in `SHA256SUMS.txt`, and that list is signed with the project's offline key. The app checks this itself before installing any update. For the first download you can check it by hand. You need OpenSSL 3: `brew install openssl` on Mac, and Git for Windows already includes it.
+
+In Terminal (Mac) or Git Bash (Windows), in the folder with your download, set `TAG` to the release you downloaded:
+
+```sh
+TAG=v1.4.1
+curl -sSLO https://github.com/developedByAshu/net-speed-gauge/releases/download/$TAG/SHA256SUMS.txt
+curl -sSL https://raw.githubusercontent.com/developedByAshu/net-speed-gauge/main/signatures/$TAG.sig | xxd -r -p > SHA256SUMS.sig
+printf -- '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAu9CJdb1tJuzDO+ANYtPdD2j5jYhW5+hEeJb6i8ltAqQ=\n-----END PUBLIC KEY-----\n' > release-key.pem
+OPENSSL=$(brew --prefix openssl 2>/dev/null)/bin/openssl; [ -x "$OPENSSL" ] || OPENSSL=openssl
+$OPENSSL pkeyutl -verify -pubin -inkey release-key.pem -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.sig
+tr -d '\r' < SHA256SUMS.txt | shasum -a 256 -c --ignore-missing
+```
+
+Both must pass: `Signature Verified Successfully`, then `OK` beside your file. If either fails, do not open the file and please [open an issue](https://github.com/developedByAshu/net-speed-gauge/issues).
+
 ## Works on
 
 Tested on Windows 11 and on macOS 27 with Apple silicon. It should also work on Windows 10, Windows on ARM and macOS 12 or later, but I have not tested those. There is no version for Intel Macs. If something breaks, [open an issue](https://github.com/developedByAshu/net-speed-gauge/issues).
